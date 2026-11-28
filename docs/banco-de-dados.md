@@ -150,7 +150,7 @@ Para a **obra**: `clienteNome` não existe no banco (faça o join com `clientes`
 Para as **fotos** (`fotos`):
 
 - `vinculo` da API = `{ tipo: vinculo_tipo, id: vinculo_id }`.
-- `meta` = `{ largura, altura, compressao }`, e `coordenada` = `{ latitude, longitude }`.
+- `meta` = `{ largura, altura, compressao }`, e `coordenada` = `{ lat, lng }` na forma que o app usa. A API lê e grava esses valores nas colunas `latitude` e `longitude`.
 - `uri` é a URL da rota que entrega o arquivo (a partir de `storage_path`).
 - `cor`, `icone` e `envio` são só do app (marcadores das fotos de demonstração); não existem no banco.
 
@@ -690,7 +690,7 @@ Aparelhos de cada usuário e token de push.
 
 ### `idempotencia`
 
-Respostas guardadas para o cabeçalho `Idempotency-Key` (fila offline). Só o servidor usa.
+Respostas das escritas autenticadas guardadas pelo cabeçalho `Idempotency-Key` (fila offline). Só o servidor usa. A API reserva a chave durante o processamento, reaproveita a resposta quando termina e libera respostas `5xx` para permitir nova tentativa. Reservas abandonadas há mais de cinco minutos podem ser refeitas.
 
 | Coluna        | Tipo          | Nulo? | Padrão  | Valores, regras e notas       |
 | ------------- | ------------- | ----- | ------- | ----------------------------- |

@@ -26,6 +26,12 @@ test('rota inexistente devolve 404 no formato de erro do app', async () => {
   assert.equal((await r.json()).codigo, 'ROTA_INEXISTENTE');
 });
 
+test('rota inexistente dentro dos RDOs devolve 404 sem exigir uma sessão', async () => {
+  const r = await fetch(`${base}/rdos/x/rota-inventada`);
+  assert.equal(r.status, 404);
+  assert.equal((await r.json()).codigo, 'ROTA_INEXISTENTE');
+});
+
 test('rota protegida sem banco devolve 503 em vez de quebrar', async () => {
   const r = await fetch(`${base}/obras`, { headers: { Authorization: 'Bearer x' } });
   assert.equal(r.status, 503);

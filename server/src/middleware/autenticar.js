@@ -1,5 +1,8 @@
 import { auth, db } from '../supabase.js';
 import { ApiError, erroDoBanco } from '../erros.js';
+import { criarIdempotencia } from './idempotencia.js';
+
+const verificarIdempotencia = criarIdempotencia(db);
 
 // Lê o token "Authorization: Bearer <token>", confere no Supabase Auth e carrega o perfil do usuário
 // (tabela `usuarios`, ligada ao Auth pela coluna `auth_id`). Deixa o usuário em req.usuario.
@@ -24,7 +27,7 @@ export async function autenticar(req, _res, next) {
 
     req.usuario = usuario;
     req.token = token;
-    next();
+    await verificarIdempotencia(req, _res, next, usuario.id);
   } catch (err) {
     next(err);
   }
