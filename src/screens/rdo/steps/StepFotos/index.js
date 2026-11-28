@@ -35,6 +35,8 @@ export default function StepFotos({ rdo, update, ctx, mostrarErros }) {
       id: uid('ft'),
       numero: base + i + 1,
       uri: exemplo ? null : a.uri,
+      ...(!exemplo && a.mimeType ? { mimeType: a.mimeType } : {}),
+      ...(!exemplo && a.fileName ? { nome: a.fileName } : {}),
       ...(exemplo ? { cor: a.cor, icone: a.icone } : {}),
       legenda: '',
       local: '',

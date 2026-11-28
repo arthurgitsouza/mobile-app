@@ -3,6 +3,9 @@ import React, { useState } from 'react';
 import { Image, Pressable, StyleSheet, View } from 'react-native';
 import { colors } from '../../../theme';
 import { Icon, Txt } from '../../ui';
+import { env } from '../../../config/env';
+import { sessaoSegura } from '../../../store/tokenStorage';
+import { fonteDaFoto } from '../../../services/api/foto-url';
 
 // Miniaturas de exemplo (fotos fictícias do seed) seguem o esquema de cores do exemplo do documento-base.
 const PLACEHOLDER = {
@@ -16,6 +19,7 @@ export default function PhotoTile({ foto, width = 110, ratio = 0.75, onPress, se
   const p = PLACEHOLDER[foto.cor] || PLACEHOLDER.blue;
   const num = String(foto.numero).padStart(2, '0');
   const local = foto.envio === 'local';
+  const fonte = fonteDaFoto(foto.uri, sessaoSegura.getToken(), env.API_URL);
 
   const conteudo = (
     <View
@@ -31,9 +35,9 @@ export default function PhotoTile({ foto, width = 110, ratio = 0.75, onPress, se
         style,
       ]}
     >
-      {foto.uri && !falhou ? (
+      {fonte && !falhou ? (
         <Image
-          source={{ uri: foto.uri }}
+          source={fonte}
           style={StyleSheet.absoluteFill}
           resizeMode="cover"
           onError={() => setFalhou(true)}
